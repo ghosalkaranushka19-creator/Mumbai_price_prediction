@@ -9,7 +9,6 @@ Original file is located at
 
 import streamlit as st
 import pandas as pd
-import numpy as np
 import joblib
 
 # Load model and encoders
@@ -20,23 +19,70 @@ st.title("Mumbai House Price Prediction")
 
 # User Inputs
 area = st.number_input("Area", min_value=0.0)
-bedroom_num = st.number_input("Number of Bedrooms", min_value=0, step=1)
-age = st.number_input("Age of Property", min_value=0.0)
+price_per_sqft = st.number_input("Price per Sqft", min_value=0.0)
 
-city = st.selectbox("City", encoder["city"].classes_)
-property_type = st.selectbox("Property Type", encoder["property_type"].classes_)
-furnished = st.selectbox("Furnished", encoder["furnished"].classes_)
-locality = st.selectbox("Locality", encoder["locality"].classes_)
+bedroom_num = st.number_input(
+    "Number of Bedrooms",
+    min_value=0,
+    step=1
+)
+
+bathroom_num = st.number_input(
+    "Number of Bathrooms",
+    min_value=0,
+    step=1
+)
+
+balcony_num = st.number_input(
+    "Number of Balconies",
+    min_value=0,
+    step=1
+)
+
+age = st.number_input(
+    "Age of Property",
+    min_value=0.0
+)
+
+total_floors = st.number_input(
+    "Total Floors",
+    min_value=0,
+    step=1
+)
+
+city = st.selectbox(
+    "City",
+    encoder["city"].classes_
+)
+
+property_type = st.selectbox(
+    "Property Type",
+    encoder["property_type"].classes_
+)
+
+furnished = st.selectbox(
+    "Furnished",
+    encoder["furnished"].classes_
+)
+
+locality = st.selectbox(
+    "Locality",
+    encoder["locality"].classes_
+)
 
 # Create DataFrame
 df = pd.DataFrame({
     "area": [area],
-    "bedroom_num": [bedroom_num],
-    "age": [age],
+    "price_per_sqft": [price_per_sqft],
+    "locality": [locality],
     "city": [city],
     "property_type": [property_type],
+    "bedroom_num": [bedroom_num],
+    "bathroom_num": [bathroom_num],
+    "balcony_num": [balcony_num],
     "furnished": [furnished],
-    "locality": [locality]
+    "age": [age],
+    "total_floors": [total_floors]
 })
 
 # Prediction
@@ -46,6 +92,11 @@ if st.button("Predict Price"):
     for col in encoder:
         df[col] = encoder[col].transform(df[col])
 
+    # Make sure column order exactly matches model
+    df = df[model.feature_names_in_]
+
     prediction = model.predict(df)
 
-    st.success(f"Predicted House Price: ₹{prediction[0]:,.2f}")
+    st.success(
+        f"Predicted House Price: ₹{prediction[0]:,.2f}"
+    )
