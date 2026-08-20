@@ -13,7 +13,7 @@ import numpy as np
 import joblib
 
 # Load model and encoders
-model = joblib.load("Mumbai_house_price_compressed.pkl")
+model = joblib.load("mumbai_house_price_compressed.pkl")
 encoder = joblib.load("label_encoder.pkl")
 
 st.title("Mumbai House Price Prediction")
