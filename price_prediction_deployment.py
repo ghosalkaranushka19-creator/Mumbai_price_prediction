@@ -23,10 +23,10 @@ area = st.number_input("Area", min_value=0.0)
 bedroom_num = st.number_input("Number of Bedrooms", min_value=0, step=1)
 age = st.number_input("Age of Property", min_value=0.0)
 
-city = st.selectbox("City",encoder["city"].classes_)
-property_type = st.selectbox("Property Type",encoder["property_type"].classes_)
-furnished = st.selectbox("Furnished",encoder["furnished"].classes_)
-locality = st.selectbox("Locality",encoder["locality"].classes_)
+city = st.selectbox("City", encoder["city"].classes_)
+property_type = st.selectbox("Property Type", encoder["property_type"].classes_)
+furnished = st.selectbox("Furnished", encoder["furnished"].classes_)
+locality = st.selectbox("Locality", encoder["locality"].classes_)
 
 # Create DataFrame
 df = pd.DataFrame({
